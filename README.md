@@ -37,11 +37,8 @@ src/
     └──
 ```
 
-## Cómo ejecutar
 
-Ejecuta la clase `universidad.App` y entra desde el navegador por:
 
-**http://localhost:8080/**
 
 ## Tecnologías
 
