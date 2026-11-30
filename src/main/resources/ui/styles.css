@@ -1,0 +1,186 @@
+
+.root-view {
+    -fx-background-color: #EEE2CB;
+}
+
+
+.sidebar-pane {
+    -fx-background-color: #1B4532;
+}
+
+.sidebar-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 42px;
+}
+
+
+.button.menu-btn,
+.button.menu-btn:focused,
+.button.menu-btn:armed {
+    -fx-background-color: #EE4129, #EE4129;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 14, 13;
+    -fx-border-color: transparent;
+    -fx-border-radius: 14;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 35px;
+    -fx-cursor: hand;
+}
+
+.button.menu-btn:hover {
+    -fx-background-color: #d4351f, #d4351f;
+    -fx-background-radius: 14, 13;
+}
+
+.button.menu-btn:pressed {
+    -fx-background-color: #b52a16, #b52a16;
+    -fx-background-radius: 14, 13;
+}
+
+.welcome-title {
+    -fx-text-fill: #1B4532;
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+    -fx-font-size: 60px;
+}
+
+
+.page-title {
+    -fx-text-fill: #1B4532;
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+}
+
+/* Buscador */
+.search-field {
+    -fx-background-color: #1B4532;
+    -fx-text-fill: #EEE2CB;
+    -fx-prompt-text-fill: #EEE2CB;
+    -fx-font-size: 14px;
+    -fx-background-radius: 10;
+}
+
+/* Botones de acción en vistas */
+.button.btn-green {
+    -fx-background-color: #1B4532;
+    -fx-text-fill: #EEE2CB;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+.button.btn-green:hover {
+    -fx-background-color: #143627;
+}
+
+.button.btn-red {
+    -fx-background-color: #EE4129;
+    -fx-text-fill: #EEE2CB;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+.button.btn-red:hover {
+    -fx-background-color: #d4351f;
+}
+
+/* Formulario desplegable */
+.form-card {
+    -fx-background-color: #1B4532;
+    -fx-background-radius: 14;
+    -fx-padding: 20;
+}
+
+.form-title {
+    -fx-text-fill: #EEE2CB;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.form-label {
+    -fx-text-fill: #EEE2CB;
+    -fx-font-size: 13px;
+}
+
+.form-input {
+    -fx-background-color: #EEE2CB;
+    -fx-text-fill: #1B4532;
+    -fx-prompt-text-fill: #1B4532;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+}
+
+
+.courses-scroll {
+    -fx-background: #EEE2CB;
+    -fx-background-color: #EEE2CB;
+    -fx-border-color: transparent;
+}
+
+.courses-tile {
+    -fx-background-color: #EEE2CB;
+    -fx-padding: 6 6 20 0;
+}
+
+/* cursos bordes  */
+.course-card {
+    -fx-background-color: #1B4532;
+    -fx-background-radius: 14;
+}
+
+.course-card-accent {
+    -fx-background-color: #EE4129;
+    -fx-background-radius: 14 14 0 0;
+}
+
+.course-title {
+    -fx-text-fill: #EEE2CB;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.area-badge {
+    -fx-background-color: #EEE2CB;
+    -fx-text-fill: #1B4532;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 12 3 12;
+    -fx-background-radius: 999;
+}
+
+.docente-prefix {
+    -fx-text-fill: #EEE2CB;
+    -fx-font-size: 14px;
+}
+
+.docente-assigned {
+    -fx-text-fill: #EEE2CB;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.docente-unassigned {
+    -fx-text-fill: #EE4129;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.cupos-label {
+    -fx-text-fill: #EEE2CB;
+    -fx-font-size: 13px;
+}
+
+.cupos-progress {
+    -fx-accent: #EE4129;
+}
+
+/* Tablas redondeadas */
+.data-table {
+    -fx-background-color: #EEE2CB;
+    -fx-background-radius: 14;
+}

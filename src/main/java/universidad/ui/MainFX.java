@@ -7,6 +7,7 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
 
 public class MainFX extends Application {
 
@@ -16,6 +17,14 @@ public class MainFX extends Application {
                 MainFX.class.getResource("/ui/dashboard.fxml"));
 
         Scene scene = new Scene(loader.load());
+
+
+        URL cssUrl = MainFX.class.getResource("/ui/styles.css");
+        if (cssUrl != null) {
+            scene.getStylesheets().add(cssUrl.toExternalForm());
+        } else {
+            System.err.println("Aviso: no se encontró /ui/styles.css en resources");
+        }
 
         stage.setTitle("Sistema Académico");
         stage.setScene(scene);

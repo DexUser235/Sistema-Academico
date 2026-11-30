@@ -12,11 +12,13 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import universidad.model.Alumno;
 import universidad.model.Area;
+import universidad.ui.DataStore;
 
 public class StudentsController {
 
     @FXML private TextField searchField;
     @FXML private VBox formContainer;
+
 
     @FXML private TextField idAlumnoField;
     @FXML private TextField nombreAlumnoField;
@@ -29,7 +31,8 @@ public class StudentsController {
     @FXML private TableColumn<Alumno, String> colArea;
     @FXML private TableColumn<Alumno, Byte> colCiclo;
 
-    private final ObservableList<Alumno> alumnosList = FXCollections.observableArrayList();
+    // Lista compartida en memoria desde DataStore
+    private final ObservableList<Alumno> alumnosList = DataStore.getInstancia().getAlumnos();
 
     @FXML
     public void initialize() {
