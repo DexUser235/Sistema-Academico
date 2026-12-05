@@ -10,7 +10,6 @@ import universidad.model.Strategy.dictadoClases.EstrategiaDictado;
 import universidad.model.Strategy.dictadoClases.EstrategiaSistemas;
 import universidad.model.proxy.BoletaProxy;
 import universidad.model.proxy.BoletaReal;
-import universidad.model.proxy.RolUsuario;
 import universidad.model.proxy.Usuario;
 import universidad.model.repository.AlumnoRepository;
 
@@ -158,9 +157,7 @@ public class App {
         BoletaProxy boletaProxy = new BoletaProxy(boletaReal);
 
         Usuario usuarioAlumno = new Usuario(
-                "ALU001",
-                RolUsuario.ALUMNO
-        );
+                "ALU001");
 
         System.out.println(boletaProxy.consultarBoleta(usuarioAlumno, matricula));
     }

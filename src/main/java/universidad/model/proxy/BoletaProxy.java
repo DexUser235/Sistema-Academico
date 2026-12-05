@@ -20,25 +20,6 @@ public class BoletaProxy implements IBoleta {
         if (usuario == null || matricula == null) {
             return "Solicitud inválida.";
         }
-
-        switch (usuario.getRol()) {
-            case ALUMNO:
-                if (!usuario.getIdUsuario().equalsIgnoreCase(
-                        matricula.getAlumno().getId())) {
-                    return "Acceso denegado: solo puedes consultar tu propia boleta.";
-                }
-                break;
-
-            case DOCENTE:
-                return "Acceso pendiente: no se puede verificar la asignación del curso.";
-
-            case ADMINISTRADOR:
-                break;
-
-            default:
-                return "Acceso denegado: rol no reconocido.";
-        }
-
         return boletaReal.consultarBoleta(usuario, matricula);
     }
 }
