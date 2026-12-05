@@ -10,8 +10,12 @@ public class Alumno {
         if (ciclo < 1 || ciclo > 10) {
             throw new IllegalArgumentException("El ciclo no existe");
         }
-        this.id = id;
-        this.nombre = nombre;
+        if (!id.isEmpty()) {
+            this.id = id;
+        }
+        if (!nombre.isEmpty()) {
+            this.nombre = nombre;
+        }
         this.especialidad = especialidad;
         this.ciclo = ciclo;
     }
@@ -32,7 +36,7 @@ public class Alumno {
         return id;
     }
 
-    public void consultarEstado(){
-        System.out.println(" alumno: " + nombre + " \nespecialidad: "+ especialidad + " \nciclo: " + ciclo);
+    public String consultarEstado(){
+        return "alumno: " + nombre + " \nespecialidad: "+ especialidad + " \nciclo: " + ciclo;
     }
 }

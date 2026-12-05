@@ -46,19 +46,20 @@ public class Curso {
         return docente;
     }
 
-    public void asignarDocente(Docente nuevoDocente){
+    public boolean asignarDocente(Docente nuevoDocente){
         if (this.docente != null) {
             System.out.println("El curso ya tiene un docente asignado.");
-            return;
+            return false;
         }
 
         if (this.especialidad != null && nuevoDocente.getEspecialidades() != this.especialidad) {
             System.out.println("El docente " + nuevoDocente.getNombre() +
                     " (" + nuevoDocente.getEspecialidades() + ") no pertenece al área del curso (" + this.especialidad + ")");
-            return;
+            return false;
         }
 
         this.docente = nuevoDocente;
+        return true;
     }
 
     public void matricularAlumnos(List<Alumno> nuevosAlumnos) {
@@ -74,28 +75,32 @@ public class Curso {
         }
     }
 
-    public void matricularAlumno(Alumno alumno) {
-        if (alumno == null) return;
+    public boolean matricularAlumno(Alumno alumno) {
+        if (alumno == null) return false;
 
         for (Matricula m : this.matriculas) {
+            if (m.getAlumno().getId() == null) {
+                return false;
+            }
             if (m.getAlumno().getId().equalsIgnoreCase(alumno.getId())) {
                 System.out.println("El alumno " + alumno.getNombre() + " ya se encuentra matriculado en este curso.");
-                return;
+                return false;
             }
         }
 
         if (this.matriculas.size() >= 30) {
             System.out.println("No se pueden añadir más matriculas");
-            return;
+            return false;
         }
 
         if (this.especialidad != null && alumno.getEspecialidad() != this.especialidad) {
             System.out.println("Error: El alumno " + alumno.getNombre() +
                     " (" + alumno.getEspecialidad() + ") no pertenece al área del curso (" + this.especialidad + ").");
-            return;
+            return false;
         }
 
         Matricula nuevaMatricula = new Matricula(alumno, this);
         this.matriculas.add(nuevaMatricula);
+        return true;
     }
 }

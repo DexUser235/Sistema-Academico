@@ -11,7 +11,9 @@ public class Docente  {
     public Docente(EstrategiaDictado estrategia, Area especialidades, String nombre) {
         this.estrategia = estrategia;
         this.especialidades = especialidades;
-        this.nombre = nombre;
+        if (!nombre.isEmpty()) {
+            this.nombre = nombre;
+        }
     }
 
     public String getNombre() {

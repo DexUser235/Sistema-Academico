@@ -28,19 +28,21 @@ public class InfoCursos {
                 matricula.getNota2(), matricula.getNota3(), matricula.getPA(), promedio);
     }
 
-    public void mostrarReporteCurso(Curso curso) {
-        if (curso == null) return;
+    public boolean mostrarReporteCurso(Curso curso) {
+        if (curso == null) return false;
         System.out.println("REPORTE CONSOLIDADO: " + curso.getNombreCurso());
 
         for (Matricula m : curso.getMatriculas()) {
             mostrarNotasAlumno(m);
             System.out.println("------------------------------------------");
         }
+        return true;
     }
 
-    public void mostrarInformacion(Curso curso){
-        if (curso == null) return;
+    public boolean mostrarInformacion(Curso curso){
+        if (curso == null) return false;
         System.out.println("Lista de Alumnos del curso: " + curso.getNombreCurso());
         InfoMatricula.filtrarPorArea(curso.getMatriculas(), curso.getEspecialidad());
+        return true;
     }
 }
