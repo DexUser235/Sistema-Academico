@@ -158,7 +158,7 @@ public class App {
 
         matricula.setNotas(15, 16, 14, 18);
 
-        InfoCursos infoCursos = new InfoCursos(reporte);
+        InfoCursos infoCursos = new InfoCursos(reporte, boleta);
 
         BoletaReal boletaReal = new BoletaReal(infoCursos);
 

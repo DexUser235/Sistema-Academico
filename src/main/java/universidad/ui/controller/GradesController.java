@@ -134,7 +134,7 @@ public class GradesController {
 
         BoletaFormatter formatter = new BoletaFormatter(gestionCurso);
         ReporteCursoFormatter reporteFormatter = new ReporteCursoFormatter(formatter);
-        InfoCursos infoCursos = new InfoCursos(reporteFormatter);
+        InfoCursos infoCursos = new InfoCursos(reporteFormatter, formatter);
         IBoleta boletaService = new BoletaProxy(new BoletaReal(infoCursos));
 
         String idAlumno = (matricula.getAlumno() != null && matricula.getAlumno().getId() != null)
