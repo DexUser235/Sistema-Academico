@@ -15,4 +15,19 @@ public class FiltroMatricula {
         }
         return filtrados;
     }
+
+    public static List<Matricula> filtrarMatriculasPorArea(List<Matricula> matriculas, Area area) {
+        List<Matricula> filtradas = new ArrayList<>();
+        if (matriculas == null || area == null) {
+            return filtradas;
+        }
+
+        for (Matricula m : matriculas) {
+            if (m != null && m.getAlumno() != null
+                    && m.getAlumno().getEspecialidad() == area) {
+                filtradas.add(m);
+            }
+        }
+        return filtradas;
+    }
 }

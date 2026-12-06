@@ -2,6 +2,8 @@ package universidad.model.TemplateMethod;
 
 import universidad.model.*;
 
+import java.util.List;
+
 public class ReporteCursoFormatter {
 
     private final BoletaFormatter boletaFormatter;
@@ -36,14 +38,13 @@ public class ReporteCursoFormatter {
         if (curso == null) {
             return "";
         }
-
+        List<Matricula> matriculas = FiltroMatricula.filtrarMatriculasPorArea(curso.getMatriculas(), curso.getEspecialidad());
         StringBuilder informacion = new StringBuilder();
 
-        for (Matricula matricula : curso.getMatriculas()) {
+        for (Matricula matricula : matriculas) {
             informacion.append(boletaFormatter.construirBoleta(matricula));
             informacion.append("\n");
         }
-
         return informacion.toString();
     }
 }

@@ -13,7 +13,7 @@ public class ReporteCurso extends ReporteAcademicoTemplate {
 
     @Override
     protected String construirEncabezado() {
-        return "===REPORTE DEL CURSO: " + curso.getNombreCurso() + "===\n";
+        return "===REPORTE DEL CURSO: " + curso.getNombreCurso() + " ===\n";
     }
 
     @Override
@@ -23,6 +23,6 @@ public class ReporteCurso extends ReporteAcademicoTemplate {
 
     @Override
     protected String construirPie() {
-        return "===TOTAL DE MATRÍCULAS: " + curso.getMatriculas().size() + "===\n";
+        return "===TOTAL DE MATRÍCULAS: " + curso.getMatriculas().size() + " ===\n";
     }
 }
