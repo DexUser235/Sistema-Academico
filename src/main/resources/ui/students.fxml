@@ -10,7 +10,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
 <VBox prefHeight="1080.0" prefWidth="1440.0" spacing="20.0" styleClass="root-view"
       xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="universidad.ui.controller.StudentsController">
@@ -75,6 +74,9 @@
                                 styleClass="btn-red" text="Guardar" />
                     </children>
                 </HBox>
+
+                <!-- Muestra errores de validación acumulados sin interrumpir la UI -->
+                <Label fx:id="errorLabel" managed="false" styleClass="form-label" visible="false" />
             </children>
         </VBox>
 

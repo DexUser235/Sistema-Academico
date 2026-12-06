@@ -1,14 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="universidad.ui.controller.GradesController"
-            prefHeight="400.0" prefWidth="600.0">
+<!-- Vista de calificaciones: registro arriba, tabla con promedio y Ver boleta que descarga TXT -->
+<VBox prefHeight="1080.0" prefWidth="1440.0" spacing="20.0" styleClass="root-view"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="universidad.ui.controller.GradesController">
 
-</AnchorPane>
+    <padding>
+        <Insets bottom="36.0" left="40.0" right="40.0" top="36.0" />
+    </padding>
+
+    <children>
+        <Label styleClass="page-title" text="Calificaciones" />
+
+        <!-- Panel superior de registro de notas y estrategia -->
+        <VBox spacing="12.0" styleClass="form-card">
+            <children>
+                <HBox alignment="BOTTOM_LEFT" spacing="16.0">
+                    <children>
+                        <VBox spacing="6.0">
+                            <children>
+                                <Label styleClass="form-label" text="Matrícula (Alumno - Curso)" />
+                                <ComboBox fx:id="matriculaComboBox" onAction="#handleMatriculaSelected"
+                                          prefHeight="38.0" prefWidth="420.0"
+                                          promptText="Seleccione una matrícula" styleClass="form-input" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="6.0">
+                            <children>
+                                <Label styleClass="form-label" text="Estrategia de promedio" />
+                                <ComboBox fx:id="estrategiaComboBox" onAction="#handleEstrategiaChanged"
+                                          prefHeight="38.0" prefWidth="250.0" styleClass="form-input" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <HBox alignment="BOTTOM_LEFT" spacing="14.0">
+                    <children>
+                        <VBox spacing="6.0">
+                            <children>
+                                <Label styleClass="form-label" text="Nota 1 (0-20)" />
+                                <TextField fx:id="nota1Field" prefHeight="38.0" prefWidth="110.0"
+                                           promptText="0.0" styleClass="form-input" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="6.0">
+                            <children>
+                                <Label styleClass="form-label" text="Nota 2 (0-20)" />
+                                <TextField fx:id="nota2Field" prefHeight="38.0" prefWidth="110.0"
+                                           promptText="0.0" styleClass="form-input" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="6.0">
+                            <children>
+                                <Label styleClass="form-label" text="Nota 3 (0-20)" />
+                                <TextField fx:id="nota3Field" prefHeight="38.0" prefWidth="110.0"
+                                           promptText="0.0" styleClass="form-input" />
+                            </children>
+                        </VBox>
+
+                        <VBox spacing="6.0">
+                            <children>
+                                <Label styleClass="form-label" text="PA (0-20)" />
+                                <TextField fx:id="paField" prefHeight="38.0" prefWidth="110.0"
+                                           promptText="0.0" styleClass="form-input" />
+                            </children>
+                        </VBox>
+
+                        <Button onAction="#handleSaveGrades" prefHeight="38.0" prefWidth="175.0"
+                                styleClass="btn-red" text="Guardar y calcular" />
+                    </children>
+                </HBox>
+
+                <Label fx:id="statusLabel" managed="false" styleClass="form-label" visible="false" />
+            </children>
+        </VBox>
+
+        <!-- Tabla principal con notas, promedio y botón Ver boleta por fila -->
+        <TableView fx:id="gradesTable" onMouseClicked="#handleTableRowClicked"
+                   styleClass="data-table" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colAlumno" prefWidth="220.0" text="Alumno" />
+                <TableColumn fx:id="colCurso" prefWidth="220.0" text="Curso" />
+                <TableColumn fx:id="colNota1" prefWidth="85.0" text="Nota 1" />
+                <TableColumn fx:id="colNota2" prefWidth="85.0" text="Nota 2" />
+                <TableColumn fx:id="colNota3" prefWidth="85.0" text="Nota 3" />
+                <TableColumn fx:id="colPA" prefWidth="80.0" text="PA" />
+                <TableColumn fx:id="colPromedio" prefWidth="115.0" text="Promedio" />
+                <TableColumn fx:id="colBoleta" prefWidth="150.0" text="Boleta" />
+            </columns>
+        </TableView>
+    </children>
+</VBox>

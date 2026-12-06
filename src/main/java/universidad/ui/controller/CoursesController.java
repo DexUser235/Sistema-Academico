@@ -8,8 +8,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.TilePane;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import universidad.model.Area;
 import universidad.model.Builder.CursoBuilderConcreto;
@@ -27,13 +27,16 @@ public class CoursesController {
     @FXML private TextField searchField;
     @FXML private TilePane cardsPane;
 
-    // Lista compartida en memoria desde DataStore
     private final ObservableList<Curso> cursosList = DataStore.getInstancia().getCursos();
 
     @FXML
     public void initialize() {
         cargarCursosIniciales();
         renderCards(cursosList);
+
+        if (searchField != null) {
+            searchField.textProperty().addListener((obs, oldVal, newVal) -> handleSearch());
+        }
     }
 
     // Carga cursos base solo la primera vez; futuro: consultar desde BD
@@ -49,7 +52,6 @@ public class CoursesController {
         cursosList.add(crearCursoBase(director, 301, "Anatomía", Area.Medicina));
     }
 
-    // Crea un Curso sin pasar docente null a asignarDocente()
     private Curso crearCursoBase(CursoDirector director, int id, String nombre, Area area) {
         CursoBuilderConcreto builder = new CursoBuilderConcreto();
         director.construirCurso(builder, nombre, area);
@@ -58,10 +60,10 @@ public class CoursesController {
         return curso;
     }
 
-    // Filtra por ID, nombre o área
     @FXML
     private void handleSearch() {
-        String query = searchField.getText() != null ? searchField.getText().trim().toLowerCase() : "";
+        String query = searchField != null && searchField.getText() != null
+                ? searchField.getText().trim().toLowerCase() : "";
         if (query.isEmpty()) {
             renderCards(cursosList);
             return;
@@ -69,6 +71,7 @@ public class CoursesController {
 
         List<Curso> filtrados = new ArrayList<>();
         for (Curso curso : cursosList) {
+            if (curso == null) continue;
             boolean coincideId = String.valueOf(curso.getIdCurso()).contains(query);
             boolean coincideNombre = curso.getNombreCurso() != null
                     && curso.getNombreCurso().toLowerCase().contains(query);
@@ -82,15 +85,16 @@ public class CoursesController {
         renderCards(filtrados);
     }
 
-    // Dibuja las tarjetas en el TilePane
     private void renderCards(List<Curso> cursos) {
         cardsPane.getChildren().clear();
+        if (cursos == null) return;
         for (Curso curso : cursos) {
-            cardsPane.getChildren().add(createCourseCard(curso));
+            if (curso != null) {
+                cardsPane.getChildren().add(createCourseCard(curso));
+            }
         }
     }
 
-    // Arma la tarjeta aplicando clases de styles.css
     private VBox createCourseCard(Curso curso) {
         VBox card = new VBox(0);
         card.setPrefWidth(295);

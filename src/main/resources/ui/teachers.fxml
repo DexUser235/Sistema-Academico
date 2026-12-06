@@ -88,6 +88,9 @@
                           styleClass="btn-red" text="Guardar" />
                </children>
             </HBox>
+
+            <!-- Muestra errores de validación en la UI sin lanzar excepciones -->
+            <Label fx:id="errorLabel" managed="false" styleClass="form-label" visible="false" />
          </children>
       </VBox>
 
