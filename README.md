@@ -20,17 +20,17 @@ Sistema académico en Java enfocado en Programación Orientada a Objetos, princi
 
 ## Orden para levantar el proyecto
 
-### 1. Base de datos (Primero)
+### 1. Base de datos 
 Crea la base `sistema_academico` en PostgreSQL y carga el archivo o script ubicado en `database/BDsitemaAcademico`.
 
-### 2. Credenciales y conexión (Segundo)
+### 2. Credenciales y conexión 
 En `src/main/java/universidad/database/`:
 - Copia o renombra `CredencialesDBexample.java` (quitando `example` y ajustando el nombre de la clase si corresponde) para crear `CredencialesDB.java`.
 - Rellena `USUARIO` y `PASSWORD` con tus datos locales de PostgreSQL.
 - No subas `CredencialesDB.java` a Git; ya está ignorado en `.gitignore`.
 - `ConexionSingleton.java` toma esas credenciales para abrir la conexión.
 
-### 3. Interfaz gráfica (Tercero)
+### 3. Interfaz gráfica 
 La parte visual está repartida entre:
 - Código JavaFX y controladores: `src/main/java/universidad/ui/` (`Launcher.java`, `MainFX.java`, `DataStore.java` y `controller/`).
 - Pantallas y estilos: `src/main/resources/ui/` (`.fxml` y `.css`).
@@ -38,7 +38,7 @@ La parte visual está repartida entre:
 
 Para abrir la interfaz, ejecuta `universidad.ui.Launcher` desde tu IDE o terminal con JavaFX y el driver JDBC de PostgreSQL disponibles.
 
-### 4. Entrada principal / consola (Opcional)
+### 4. Entrada principal / consola 
 Si necesitas correr pruebas o el flujo desde `main`, el punto de entrada está en `universidad.main.App`.
 
 ## Estructura
