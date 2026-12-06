@@ -52,7 +52,7 @@ public class CoursesController {
     // Crea un Curso sin pasar docente null a asignarDocente()
     private Curso crearCursoBase(CursoDirector director, int id, String nombre, Area area) {
         CursoBuilderConcreto builder = new CursoBuilderConcreto();
-        builder.construirCurso(nombre, area);
+        director.construirCurso(builder, nombre, area);
         Curso curso = builder.getResultado();
         curso.setIdCurso(id);
         return curso;

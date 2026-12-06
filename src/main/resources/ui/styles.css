@@ -136,6 +136,9 @@
 .course-card-accent {
     -fx-background-color: #EE4129;
     -fx-background-radius: 14 14 0 0;
+    -fx-min-height: 10;
+    -fx-pref-height: 10;
+    -fx-max-width: Infinity;
 }
 
 .course-title {

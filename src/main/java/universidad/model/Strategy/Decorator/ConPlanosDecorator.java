@@ -8,8 +8,7 @@ public class ConPlanosDecorator extends DictadoDecorator {
     }
 
     @Override
-    public void dictarClases() {
-        super.dictarClases();
-        System.out.println("Estudio de los planos impartidos en clase");
+    public String dictarClases() {
+        return super.dictarClases() + "\nEstudio de los planos impartidos en clase";
     }
 }

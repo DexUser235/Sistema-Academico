@@ -7,15 +7,8 @@ public class Alumno {
     private String id;
 
     public Alumno(String id, String nombre, Area especialidad, byte ciclo) {
-        if (ciclo < 1 || ciclo > 10) {
-            throw new IllegalArgumentException("El ciclo no existe");
-        }
-        if (!id.isEmpty()) {
-            this.id = id;
-        }
-        if (!nombre.isEmpty()) {
-            this.nombre = nombre;
-        }
+        this.id = id;
+        this.nombre = nombre;
         this.especialidad = especialidad;
         this.ciclo = ciclo;
     }
@@ -37,6 +30,8 @@ public class Alumno {
     }
 
     public String consultarEstado(){
-        return "alumno: " + nombre + " \nespecialidad: "+ especialidad + " \nciclo: " + ciclo;
+        return String.format("""
+                Alumno: %s - %s - %d
+                """, nombre, especialidad, ciclo);
     }
 }

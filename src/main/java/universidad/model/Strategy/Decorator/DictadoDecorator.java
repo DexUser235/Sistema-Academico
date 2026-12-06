@@ -11,7 +11,7 @@ public abstract class DictadoDecorator implements EstrategiaDictado {
     }
 
     @Override
-    public void dictarClases() {
-        estrategia.dictarClases();
+    public String dictarClases() {
+        return estrategia.dictarClases();
     }
 }

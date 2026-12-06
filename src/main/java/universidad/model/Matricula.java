@@ -52,24 +52,41 @@ public class Matricula {
     }
 
     public void setNota1(float nota1) {
+        if (!estaMatriculado()) {
+            System.out.println("Error: El alumno no está matriculado en este curso.");
+            return;
+        }
         if (validarNotas(nota1)) {
             this.nota1 = nota1;
         }
     }
 
     public void setNota2(float nota2) {
+        if (!estaMatriculado()) {
+            System.out.println("Error: El alumno no está matriculado en este curso.");
+            return;
+        }
         if (validarNotas(nota2)) {
             this.nota2 = nota2;
         }
     }
 
     public void setNota3(float nota3) {
+        if (!estaMatriculado()) {
+            System.out.println("Error: El alumno no está matriculado en este curso");
+            return;
+        }
+
         if (validarNotas(nota3)) {
             this.nota3 = nota3;
         }
     }
 
     public void setPA(float PA) {
+        if (!estaMatriculado()) {
+            System.out.println("Error: El alumno no está matriculado en este curso.");
+            return;
+        }
         if (validarNotas(PA)) {
             this.PA = PA;
         }
@@ -77,5 +94,9 @@ public class Matricula {
 
     private boolean validarNotas(float nota){
         return nota >= 0f && nota <= 20f;
+    }
+
+    private boolean estaMatriculado() {
+        return curso.getMatriculas().contains(this);
     }
 }

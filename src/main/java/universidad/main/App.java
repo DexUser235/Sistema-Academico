@@ -6,8 +6,12 @@ import universidad.model.Builder.CursoBuilder;
 import universidad.model.Builder.CursoBuilderConcreto;
 import universidad.model.Builder.CursoDirector;
 import universidad.model.Curso;
+import universidad.model.Strategy.Prom.GestionCurso;
+import universidad.model.Strategy.Prom.PromedioEstandarEstrategia;
 import universidad.model.Strategy.dictadoClases.EstrategiaDictado;
 import universidad.model.Strategy.dictadoClases.EstrategiaSistemas;
+import universidad.model.TemplateMethod.BoletaFormatter;
+import universidad.model.TemplateMethod.ReporteCursoFormatter;
 import universidad.model.proxy.BoletaProxy;
 import universidad.model.proxy.BoletaReal;
 import universidad.model.proxy.Usuario;
@@ -141,6 +145,10 @@ public class App {
 
         CursoBuilder builder = new CursoBuilderConcreto();
         CursoDirector director = new CursoDirector();
+        PromedioEstandarEstrategia promedio = new PromedioEstandarEstrategia();
+        GestionCurso gestionCurso = new GestionCurso(promedio);
+        BoletaFormatter boleta = new BoletaFormatter(gestionCurso);
+        ReporteCursoFormatter reporte = new ReporteCursoFormatter(boleta);
 
         director.construirCurso(builder, "Algoritmos I", Area.Sistemas, docente, alumno1);
 
@@ -150,7 +158,7 @@ public class App {
 
         matricula.setNotas(15, 16, 14, 18);
 
-        InfoCursos infoCursos = new InfoCursos();
+        InfoCursos infoCursos = new InfoCursos(reporte);
 
         BoletaReal boletaReal = new BoletaReal(infoCursos);
 

@@ -1,6 +1,7 @@
 package universidad.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Curso {
@@ -39,7 +40,7 @@ public class Curso {
     }
 
     public List<Matricula> getMatriculas() {
-        return matriculas;
+        return Collections.unmodifiableList(matriculas);
     }
 
     public Docente getDocente() {
@@ -62,45 +63,46 @@ public class Curso {
         return true;
     }
 
-    public void matricularAlumnos(List<Alumno> nuevosAlumnos) {
-        if (nuevosAlumnos == null) return;
+    public boolean matricularAlumnos(List<Alumno> nuevosAlumnos) {
+        if (nuevosAlumnos == null) return false;
 
         if (this.matriculas.size() + nuevosAlumnos.size() > 30) {
             System.out.println("La lista excede el límite de 30 matriculas para el curso");
-            return;
+            return false;
         }
 
         for (Alumno a : nuevosAlumnos) {
             matricularAlumno(a);
         }
+        return true;
     }
 
-    public boolean matricularAlumno(Alumno alumno) {
-        if (alumno == null) return false;
+    public Matricula matricularAlumno(Alumno alumno) {
+        if (alumno == null) return null;
 
         for (Matricula m : this.matriculas) {
             if (m.getAlumno().getId() == null) {
-                return false;
+                return null;
             }
             if (m.getAlumno().getId().equalsIgnoreCase(alumno.getId())) {
                 System.out.println("El alumno " + alumno.getNombre() + " ya se encuentra matriculado en este curso.");
-                return false;
+                return null;
             }
         }
 
         if (this.matriculas.size() >= 30) {
             System.out.println("No se pueden añadir más matriculas");
-            return false;
+            return null;
         }
 
         if (this.especialidad != null && alumno.getEspecialidad() != this.especialidad) {
             System.out.println("Error: El alumno " + alumno.getNombre() +
                     " (" + alumno.getEspecialidad() + ") no pertenece al área del curso (" + this.especialidad + ").");
-            return false;
+            return null;
         }
 
         Matricula nuevaMatricula = new Matricula(alumno, this);
         this.matriculas.add(nuevaMatricula);
-        return true;
+        return nuevaMatricula;
     }
 }

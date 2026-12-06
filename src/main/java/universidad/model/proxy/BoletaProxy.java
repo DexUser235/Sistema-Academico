@@ -16,7 +16,6 @@ public class BoletaProxy implements IBoleta {
 
     @Override
     public String consultarBoleta(Usuario usuario, Matricula matricula) {
-
         if (usuario == null || matricula == null) {
             return "Solicitud inválida.";
         }

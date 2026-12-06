@@ -19,4 +19,8 @@ public class CursoDirector {
         builder.construirDocente(docente);
         builder.construirAlumno(alumno);
     }
+
+    public void construirCurso(CursoBuilder builder, String nombre, Area Especialidad) {
+        builder.construirCurso(nombre, Especialidad);
+    }
 }

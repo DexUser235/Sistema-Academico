@@ -9,11 +9,9 @@ public class Docente  {
     private EstrategiaDictado estrategia;
 
     public Docente(EstrategiaDictado estrategia, Area especialidades, String nombre) {
+        this.nombre = nombre;
         this.estrategia = estrategia;
         this.especialidades = especialidades;
-        if (!nombre.isEmpty()) {
-            this.nombre = nombre;
-        }
     }
 
     public String getNombre() {
@@ -36,9 +34,8 @@ public class Docente  {
         return estrategia;
     }
 
-    public void impartirClase() {
-        System.out.println("Docente: " + getNombre() + " Ha iniciado la sesion");
-        estrategia.dictarClases();
+    public String impartirClase() {
+        return String.format("El docente %s ha inicio la sesion \n%s", getNombre(), estrategia.dictarClases());
     }
 
     public void setEstrategia(EstrategiaDictado estrategia) {

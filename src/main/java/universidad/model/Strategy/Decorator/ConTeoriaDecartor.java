@@ -8,8 +8,7 @@ public class ConTeoriaDecartor extends DictadoDecorator {
     }
 
     @Override
-    public void dictarClases() {
-        System.out.println("Explicacion teorica mediante diapositivas");
-        super.dictarClases();
+    public String dictarClases() {
+        return super.dictarClases() + "\nExplicacion teorica mediante diapositivas";
     }
 }

@@ -18,5 +18,4 @@ public class BoletaReal implements IBoleta{
         }
         return infoCursos.mostrarNotasAlumno(matricula);
     }
-
 }
