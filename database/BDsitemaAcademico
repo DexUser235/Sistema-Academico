@@ -1,0 +1,128 @@
+-- 1. Áreas académicas
+CREATE TABLE area (
+    id_area SMALLINT PRIMARY KEY,
+    codigo VARCHAR(20) NOT NULL UNIQUE,
+    nombre VARCHAR(60) NOT NULL UNIQUE
+);
+
+INSERT INTO area (id_area, codigo, nombre) VALUES
+    (1, 'Sistemas', 'Ingeniería de Sistemas'),
+    (2, 'Civil', 'Ingeniería Civil'),
+    (3, 'Medicina', 'Medicina'),
+    (4, 'Biologia', 'Biología')
+ON CONFLICT (id_area) DO NOTHING;
+
+-- 2. Alumnos
+CREATE TABLE alumno (
+    id_alumno VARCHAR(20) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    ciclo SMALLINT NOT NULL CHECK (ciclo BETWEEN 1 AND 10),
+    id_area SMALLINT NOT NULL REFERENCES area(id_area)
+);
+
+-- 3. Docentes
+CREATE TABLE docente (
+    id_docente SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    id_area SMALLINT NOT NULL REFERENCES area(id_area)
+);
+
+-- 4. Cursos del catálogo
+CREATE TABLE curso (
+    id_curso SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    id_area SMALLINT NOT NULL REFERENCES area(id_area)
+);
+
+-- 5. Periodos académicos
+CREATE TABLE periodo_academico (
+    id_periodo SERIAL PRIMARY KEY,
+    codigo VARCHAR(10) NOT NULL UNIQUE,
+    fecha_inicio DATE NOT NULL,
+    fecha_fin DATE NOT NULL,
+    estado VARCHAR(15) NOT NULL CHECK (estado IN ('PLANIFICADO', 'ACTIVO', 'FINALIZADO')),
+    CONSTRAINT ck_periodo_fechas CHECK (fecha_fin > fecha_inicio)
+);
+
+-- 6. Oferta de cursos por periodo y sección
+CREATE TABLE oferta_curso (
+    id_oferta SERIAL PRIMARY KEY,
+    id_curso INT NOT NULL REFERENCES curso(id_curso) ON DELETE CASCADE,
+    id_docente INT NOT NULL REFERENCES docente(id_docente),
+    id_periodo INT NOT NULL REFERENCES periodo_academico(id_periodo),
+    seccion VARCHAR(10) NOT NULL,
+    tipo_promedio VARCHAR(20) NOT NULL DEFAULT 'ESTANDAR' CHECK (tipo_promedio IN ('ESTANDAR', 'PRACTICO')),
+    CONSTRAINT uq_oferta UNIQUE (id_curso, id_periodo, seccion)
+);
+
+-- 7. Matrículas y calificaciones
+CREATE TABLE matricula (
+    id_matricula SERIAL PRIMARY KEY,
+    id_alumno VARCHAR(20) NOT NULL REFERENCES alumno(id_alumno) ON DELETE CASCADE,
+    id_oferta INT NOT NULL REFERENCES oferta_curso(id_oferta) ON DELETE CASCADE,
+    nota1 NUMERIC(4,2) CHECK (nota1 IS NULL OR nota1 BETWEEN 0 AND 20),
+    nota2 NUMERIC(4,2) CHECK (nota2 IS NULL OR nota2 BETWEEN 0 AND 20),
+    nota3 NUMERIC(4,2) CHECK (nota3 IS NULL OR nota3 BETWEEN 0 AND 20),
+    pa NUMERIC(4,2) CHECK (pa IS NULL OR pa BETWEEN 0 AND 20),
+    fecha_matricula DATE NOT NULL DEFAULT CURRENT_DATE,
+    CONSTRAINT uq_matricula UNIQUE (id_alumno, id_oferta)
+);
+
+
+
+
+
+INSERT INTO alumno (id_alumno, nombre, ciclo, id_area) VALUES
+    ('ALU001', 'Carlos Mendoza', 5, 1),
+    ('ALU002', 'María Torres', 3, 2),
+    ('ALU003', 'José Ramírez', 6, 3),
+    ('ALU004', 'Ana Fernández', 2, 4),
+    ('ALU005', 'Ichika Nakano', 5, 1),
+    ('ALU006', 'Nino Nakano', 5, 1),
+    ('ALU007', 'Miku Nakano', 5, 1),
+    ('ALU008', 'Yotsuba Nakano', 5, 1),
+    ('ALU009', 'Itsuki Nakano', 5, 1)
+ON CONFLICT (id_alumno) DO NOTHING;
+
+INSERT INTO docente (nombre, id_area) VALUES
+    ('Roberto Sánchez', 1),
+    ('Luis Gutiérrez', 2),
+    ('Patricia Flores', 3),
+    ('Miguel Castro', 4),
+    ('Fuutarou Uesugi', 1);
+
+INSERT INTO curso (nombre, id_area) VALUES
+    ('Programación Orientada a Objetos', 1),
+    ('Resistencia de Materiales', 2),
+    ('Anatomía Humana', 3),
+    ('Biología Celular', 4);
+
+INSERT INTO periodo_academico (codigo, fecha_inicio, fecha_fin, estado) VALUES
+    ('2026-I', '2026-03-01', '2026-07-31', 'ACTIVO')
+ON CONFLICT (codigo) DO NOTHING;
+
+INSERT INTO oferta_curso (id_curso, id_docente, id_periodo, seccion, tipo_promedio) VALUES
+    (1, 1, 1, 'A', 'ESTANDAR'),
+    (2, 2, 1, 'A', 'PRACTICO'),
+    (3, 3, 1, 'A', 'ESTANDAR'),
+    (4, 4, 1, 'A', 'PRACTICO'),
+    (1, 5, 1, 'B', 'ESTANDAR')
+ON CONFLICT (id_curso, id_periodo, seccion) DO NOTHING;
+
+INSERT INTO matricula (id_alumno, id_oferta, nota1, nota2, nota3, pa) VALUES
+    ('ALU001', 1, 16, 18, 15, 20),
+    ('ALU002', 2, 14, 17, 19, 16),
+    ('ALU003', 3, 18, 15, 17, 19),
+    ('ALU004', 4, 12, 16, 18, 20),
+    ('ALU005', 5, 15, 16, 14, 17),
+    ('ALU006', 5, 14, 15, 16, 15),
+    ('ALU007', 5, 18, 17, 19, 18),
+    ('ALU008', 5, 13, 14, 15, 16),
+    ('ALU009', 5, 16, 16, 17, 17)
+ON CONFLICT (id_alumno, id_oferta) DO NOTHING;
+
+
+
+
+SELECT count(*) AS total_alumnos FROM alumno;
+SELECT * FROM alumno ORDER BY id_alumno;
