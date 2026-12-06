@@ -37,6 +37,4 @@ build/
 ### Mac OS ###
 .DS_Store
 
-
-
-echo ".idea/" >> .gitignore.idea/
+src/main/java/universidad/database/CredencialesDB.java

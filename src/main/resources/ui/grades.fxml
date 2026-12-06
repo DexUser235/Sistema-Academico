@@ -11,9 +11,8 @@
 <?import javafx.scene.layout.VBox?>
 
 <!-- Vista de calificaciones: registro arriba, tabla con promedio y Ver boleta que descarga TXT -->
-<VBox prefHeight="1080.0" prefWidth="1440.0" spacing="20.0" styleClass="root-view"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="universidad.ui.controller.GradesController">
+
+<VBox prefHeight="1080.0" prefWidth="1440.0" spacing="20.0" styleClass="root-view" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universidad.ui.controller.GradesController">
 
     <padding>
         <Insets bottom="36.0" left="40.0" right="40.0" top="36.0" />
@@ -30,17 +29,14 @@
                         <VBox spacing="6.0">
                             <children>
                                 <Label styleClass="form-label" text="Matrícula (Alumno - Curso)" />
-                                <ComboBox fx:id="matriculaComboBox" onAction="#handleMatriculaSelected"
-                                          prefHeight="38.0" prefWidth="420.0"
-                                          promptText="Seleccione una matrícula" styleClass="form-input" />
+                                <ComboBox fx:id="matriculaComboBox" onAction="#handleMatriculaSelected" prefHeight="38.0" prefWidth="420.0" promptText="Seleccione una matrícula" styleClass="form-input" />
                             </children>
                         </VBox>
 
                         <VBox spacing="6.0">
                             <children>
                                 <Label styleClass="form-label" text="Estrategia de promedio" />
-                                <ComboBox fx:id="estrategiaComboBox" onAction="#handleEstrategiaChanged"
-                                          prefHeight="38.0" prefWidth="250.0" styleClass="form-input" />
+                                <ComboBox fx:id="estrategiaComboBox" onAction="#handleEstrategiaChanged" prefHeight="38.0" prefWidth="250.0" styleClass="form-input" />
                             </children>
                         </VBox>
                     </children>
@@ -51,37 +47,32 @@
                         <VBox spacing="6.0">
                             <children>
                                 <Label styleClass="form-label" text="Nota 1 (0-20)" />
-                                <TextField fx:id="nota1Field" prefHeight="38.0" prefWidth="110.0"
-                                           promptText="0.0" styleClass="form-input" />
+                                <TextField fx:id="nota1Field" prefHeight="38.0" prefWidth="110.0" promptText="0.0" styleClass="form-input" />
                             </children>
                         </VBox>
 
                         <VBox spacing="6.0">
                             <children>
                                 <Label styleClass="form-label" text="Nota 2 (0-20)" />
-                                <TextField fx:id="nota2Field" prefHeight="38.0" prefWidth="110.0"
-                                           promptText="0.0" styleClass="form-input" />
+                                <TextField fx:id="nota2Field" prefHeight="38.0" prefWidth="110.0" promptText="0.0" styleClass="form-input" />
                             </children>
                         </VBox>
 
                         <VBox spacing="6.0">
                             <children>
                                 <Label styleClass="form-label" text="Nota 3 (0-20)" />
-                                <TextField fx:id="nota3Field" prefHeight="38.0" prefWidth="110.0"
-                                           promptText="0.0" styleClass="form-input" />
+                                <TextField fx:id="nota3Field" prefHeight="38.0" prefWidth="110.0" promptText="0.0" styleClass="form-input" />
                             </children>
                         </VBox>
 
                         <VBox spacing="6.0">
                             <children>
                                 <Label styleClass="form-label" text="PA (0-20)" />
-                                <TextField fx:id="paField" prefHeight="38.0" prefWidth="110.0"
-                                           promptText="0.0" styleClass="form-input" />
+                                <TextField fx:id="paField" prefHeight="38.0" prefWidth="110.0" promptText="0.0" styleClass="form-input" />
                             </children>
                         </VBox>
 
-                        <Button onAction="#handleSaveGrades" prefHeight="38.0" prefWidth="175.0"
-                                styleClass="btn-red" text="Guardar y calcular" />
+                        <Button onAction="#handleSaveGrades" prefHeight="38.0" prefWidth="202.0" styleClass="btn-red" text="Guardar y calcular" />
                     </children>
                 </HBox>
 
@@ -90,8 +81,7 @@
         </VBox>
 
         <!-- Tabla principal con notas, promedio y botón Ver boleta por fila -->
-        <TableView fx:id="gradesTable" onMouseClicked="#handleTableRowClicked"
-                   styleClass="data-table" VBox.vgrow="ALWAYS">
+        <TableView fx:id="gradesTable" onMouseClicked="#handleTableRowClicked" styleClass="data-table" VBox.vgrow="ALWAYS">
             <columns>
                 <TableColumn fx:id="colAlumno" prefWidth="220.0" text="Alumno" />
                 <TableColumn fx:id="colCurso" prefWidth="220.0" text="Curso" />

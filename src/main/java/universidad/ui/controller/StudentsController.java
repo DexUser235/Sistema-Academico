@@ -13,8 +13,11 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 import universidad.model.Alumno;
 import universidad.model.Area;
+import universidad.model.repository.AlumnoRepository;
+import universidad.model.repository.IAlumnoRepository;
 import universidad.ui.DataStore;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,10 +41,9 @@ public class StudentsController {
     @FXML private TableColumn<Alumno, String> colArea;
     @FXML private TableColumn<Alumno, Byte> colCiclo;
 
-    // Lista compartida en memoria desde DataStore
     private final ObservableList<Alumno> alumnosList = DataStore.getInstancia().getAlumnos();
+    private final IAlumnoRepository alumnoRepository = new AlumnoRepository();
 
-    // Configura combo de especialidad, oculta errores y enlaza columnas de la tabla
     @FXML
     public void initialize() {
         especialidadComboBox.setItems(FXCollections.observableArrayList(Area.values()));
@@ -64,13 +66,22 @@ public class StudentsController {
         colCiclo.setCellValueFactory(row -> new SimpleObjectProperty<>(row.getValue().getCiclo()));
 
         studentsTable.setItems(alumnosList);
+        cargarAlumnosDesdeBD();
 
         if (searchField != null) {
             searchField.textProperty().addListener((obs, oldVal, newVal) -> handleSearch());
         }
     }
 
-    // Alterna la visibilidad del formulario y limpia errores previos
+    private void cargarAlumnosDesdeBD() {
+        try {
+            List<Alumno> desdeBD = alumnoRepository.listarTodos();
+            alumnosList.setAll(desdeBD);
+        } catch (SQLException e) {
+            mostrarError("• No se pudo cargar alumnos desde BD: " + e.getMessage());
+        }
+    }
+
     @FXML
     private void toggleForm() {
         boolean mostrar = !formContainer.isVisible();
@@ -85,7 +96,6 @@ public class StudentsController {
         formContainer.setManaged(visible);
     }
 
-    // Valida entradas, crea Alumno y lo agrega a DataStore sin lanzar excepciones
     @FXML
     private void handleSaveStudent() {
         String id = idAlumnoField.getText() != null ? idAlumnoField.getText().trim() : "";
@@ -99,17 +109,21 @@ public class StudentsController {
             return;
         }
 
-        ocultarError();
         byte ciclo = Byte.parseByte(cicloTexto);
         Alumno alumno = new Alumno(id, nombre, especialidad, ciclo);
-        alumnosList.add(alumno);
 
-        limpiarFormulario();
-        setFormVisible(false);
-        handleSearch();
+        try {
+            alumnoRepository.registrar(alumno);
+            ocultarError();
+            alumnosList.setAll(alumnoRepository.listarTodos());
+            limpiarFormulario();
+            setFormVisible(false);
+            handleSearch();
+        } catch (SQLException e) {
+            mostrarError("• Error al guardar en BD: " + e.getMessage());
+        }
     }
 
-    // Revisa campos obligatorios, formato/rango del ciclo y duplicidad de ID
     private List<String> validarDatos(String id, String nombre, Area especialidad, String cicloTexto) {
         List<String> errores = new ArrayList<>();
 
@@ -177,7 +191,6 @@ public class StudentsController {
         }
     }
 
-    // Filtra la tabla por ID, nombre o especialidad
     @FXML
     private void handleSearch() {
         String query = searchField.getText() != null ? searchField.getText().trim().toLowerCase() : "";

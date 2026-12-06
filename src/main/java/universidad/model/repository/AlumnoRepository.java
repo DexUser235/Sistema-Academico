@@ -1,4 +1,3 @@
-
 package universidad.model.repository;
 
 import universidad.database.ConexionSingleton;
@@ -20,7 +19,7 @@ public class AlumnoRepository implements IAlumnoRepository {
 
         String sql = """
                 SELECT id_alumno, nombre, id_area, ciclo
-                FROM Alumno
+                FROM alumno
                 ORDER BY nombre
                 """;
 
@@ -31,12 +30,14 @@ public class AlumnoRepository implements IAlumnoRepository {
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
+                byte idArea = (byte) rs.getShort("id_area");
+                byte ciclo = (byte) rs.getShort("ciclo");
 
                 Alumno alumno = new Alumno(
                         rs.getString("id_alumno"),
                         rs.getString("nombre"),
-                        Area.buscarPorId(rs.getByte("id_area")),
-                        rs.getByte("ciclo")
+                        Area.buscarPorId(idArea),
+                        ciclo
                 );
 
                 alumnos.add(alumno);
@@ -51,7 +52,7 @@ public class AlumnoRepository implements IAlumnoRepository {
 
         String sql = """
                 SELECT id_alumno, nombre, id_area, ciclo
-                FROM Alumno
+                FROM alumno
                 WHERE id_alumno = ?
                 """;
 
@@ -63,12 +64,14 @@ public class AlumnoRepository implements IAlumnoRepository {
             try (ResultSet rs = ps.executeQuery()) {
 
                 if (rs.next()) {
+                    byte idArea = (byte) rs.getShort("id_area");
+                    byte ciclo = (byte) rs.getShort("ciclo");
 
                     Alumno alumno = new Alumno(
                             rs.getString("id_alumno"),
                             rs.getString("nombre"),
-                            Area.buscarPorId(rs.getByte("id_area")),
-                            rs.getByte("ciclo")
+                            Area.buscarPorId(idArea),
+                            ciclo
                     );
 
                     return Optional.of(alumno);
@@ -83,7 +86,7 @@ public class AlumnoRepository implements IAlumnoRepository {
     public void registrar(Alumno alumno) throws SQLException {
 
         String sql = """
-                INSERT INTO Alumno
+                INSERT INTO alumno
                 (id_alumno, nombre, ciclo, id_area)
                 VALUES (?, ?, ?, ?)
                 """;
@@ -93,8 +96,8 @@ public class AlumnoRepository implements IAlumnoRepository {
 
             ps.setString(1, alumno.getId());
             ps.setString(2, alumno.getNombre());
-            ps.setByte(3, alumno.getCiclo());
-            ps.setByte(4, alumno.getEspecialidad().getId());
+            ps.setShort(3, alumno.getCiclo());
+            ps.setShort(4, alumno.getEspecialidad().getId());
 
             ps.executeUpdate();
         }
@@ -104,7 +107,7 @@ public class AlumnoRepository implements IAlumnoRepository {
     public void actualizar(Alumno alumno) throws SQLException {
 
         String sql = """
-                UPDATE Alumno
+                UPDATE alumno
                 SET nombre = ?, ciclo = ?, id_area = ?
                 WHERE id_alumno = ?
                 """;
@@ -113,8 +116,8 @@ public class AlumnoRepository implements IAlumnoRepository {
              PreparedStatement ps = cn.prepareStatement(sql)) {
 
             ps.setString(1, alumno.getNombre());
-            ps.setByte(2, alumno.getCiclo());
-            ps.setByte(3, alumno.getEspecialidad().getId());
+            ps.setShort(2, alumno.getCiclo());
+            ps.setShort(3, alumno.getEspecialidad().getId());
             ps.setString(4, alumno.getId());
 
             ps.executeUpdate();
@@ -124,7 +127,7 @@ public class AlumnoRepository implements IAlumnoRepository {
     @Override
     public void eliminar(String id) throws SQLException {
 
-        String sql = "DELETE FROM Alumno WHERE id_alumno = ?";
+        String sql = "DELETE FROM alumno WHERE id_alumno = ?";
 
         try (Connection cn = ConexionSingleton.getInstancia().getConnection();
              PreparedStatement ps = cn.prepareStatement(sql)) {

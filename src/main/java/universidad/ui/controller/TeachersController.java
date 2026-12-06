@@ -19,9 +19,13 @@ import universidad.model.Strategy.Decorator.ConTeoriaDecartor;
 import universidad.model.Strategy.Decorator.DictadoDecorator;
 import universidad.model.Strategy.dictadoClases.EstrategiaCivil;
 import universidad.model.Strategy.dictadoClases.EstrategiaDictado;
+import universidad.model.Strategy.dictadoClases.EstrategiaMedicina;
 import universidad.model.Strategy.dictadoClases.EstrategiaSistemas;
+import universidad.model.repository.DocenteRepository;
+import universidad.model.repository.IDocenteRepository;
 import universidad.ui.DataStore;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,10 +48,9 @@ public class TeachersController {
     @FXML private TableColumn<Docente, String> colArea;
     @FXML private TableColumn<Docente, String> colEstrategia;
 
-    // Lista compartida de docentes desde DataStore
     private final ObservableList<Docente> docentesList = DataStore.getInstancia().getDocentes();
+    private final IDocenteRepository docenteRepository = new DocenteRepository();
 
-    // Inicializa combos, oculta formulario/errores y enlaza columnas de la tabla
     @FXML
     public void initialize() {
         especialidadComboBox.setItems(FXCollections.observableArrayList(Area.values()));
@@ -55,7 +58,7 @@ public class TeachersController {
             especialidadComboBox.getSelectionModel().selectFirst();
         }
 
-        estrategiaComboBox.setItems(FXCollections.observableArrayList("Sistemas", "Civil"));
+        estrategiaComboBox.setItems(FXCollections.observableArrayList("Sistemas", "Civil", "Medicina"));
         estrategiaComboBox.getSelectionModel().selectFirst();
 
         setFormVisible(false);
@@ -73,13 +76,21 @@ public class TeachersController {
         ));
 
         teachersTable.setItems(docentesList);
+        cargarDocentesDesdeBD();
 
         if (searchField != null) {
             searchField.textProperty().addListener((obs, oldVal, newVal) -> handleSearch());
         }
     }
 
-    // Alterna visibilidad del formulario y limpia errores al cerrarlo
+    private void cargarDocentesDesdeBD() {
+        try {
+            docentesList.setAll(docenteRepository.listarTodos());
+        } catch (SQLException e) {
+            mostrarError("• No se pudo cargar docentes desde BD: " + e.getMessage());
+        }
+    }
+
     @FXML
     private void toggleForm() {
         boolean mostrar = !formContainer.isVisible();
@@ -94,7 +105,6 @@ public class TeachersController {
         formContainer.setManaged(visible);
     }
 
-    // Valida entradas en el controlador, crea Docente con estrategia/decoradores y guarda en DataStore
     @FXML
     private void handleSaveTeacher() {
         String idTexto = idDocenteField.getText() != null ? idDocenteField.getText().trim() : "";
@@ -107,21 +117,24 @@ public class TeachersController {
             return;
         }
 
-        ocultarError();
-        int id = idTexto.isEmpty() ? generarSiguienteId() : Integer.parseInt(idTexto);
-
         EstrategiaDictado estrategia = construirEstrategia();
         Docente docente = new Docente(estrategia, especialidad, nombre);
-        docente.setIdDocente(id);
+        if (!idTexto.isEmpty()) {
+            docente.setIdDocente(Integer.parseInt(idTexto));
+        }
 
-        docentesList.add(docente);
-
-        limpiarFormulario();
-        setFormVisible(false);
-        handleSearch();
+        try {
+            docenteRepository.registrar(docente);
+            ocultarError();
+            docentesList.setAll(docenteRepository.listarTodos());
+            limpiarFormulario();
+            setFormVisible(false);
+            handleSearch();
+        } catch (SQLException e) {
+            mostrarError("• Error al guardar docente en BD: " + e.getMessage());
+        }
     }
 
-    // Valida campos del formulario sin lanzar excepciones hacia el constructor del modelo
     private List<String> validarDatos(String idTexto, String nombre, Area especialidad) {
         List<String> errores = new ArrayList<>();
 
@@ -158,34 +171,27 @@ public class TeachersController {
         return false;
     }
 
-    private int generarSiguienteId() {
-        int maxId = 0;
-        for (Docente d : docentesList) {
-            if (d != null && d.getIdDocente() > maxId) {
-                maxId = d.getIdDocente();
-            }
-        }
-        return maxId + 1;
-    }
-
-    // Envuelve la estrategia base con los decoradores seleccionados
     private EstrategiaDictado construirEstrategia() {
         String seleccion = estrategiaComboBox.getValue();
-        EstrategiaDictado base = "Civil".equalsIgnoreCase(seleccion)
-                ? new EstrategiaCivil()
-                : new EstrategiaSistemas();
+        EstrategiaDictado base;
+        if ("Civil".equalsIgnoreCase(seleccion)) {
+            base = new EstrategiaCivil();
+        } else if ("Medicina".equalsIgnoreCase(seleccion)) {
+            base = new EstrategiaMedicina();
+        } else {
+            base = new EstrategiaSistemas();
+        }
 
         EstrategiaDictado actual = base;
-        if (teoriaCheckBox.isSelected()) {
+        if (teoriaCheckBox != null && teoriaCheckBox.isSelected()) {
             actual = new ConTeoriaDecartor(actual);
         }
-        if (planosCheckBox.isSelected()) {
+        if (planosCheckBox != null && planosCheckBox.isSelected()) {
             actual = new ConPlanosDecorator(actual);
         }
         return actual;
     }
 
-    // Recorre decoradores y estrategia base de forma tipada (sin reflexión)
     private String describirEstrategia(EstrategiaDictado estrategia) {
         if (estrategia == null) return "";
 
@@ -204,6 +210,9 @@ public class TeachersController {
                 break;
             } else if (actual instanceof EstrategiaCivil) {
                 partes.add("Civil");
+                break;
+            } else if (actual instanceof EstrategiaMedicina) {
+                partes.add("Medicina");
                 break;
             } else {
                 partes.add(actual.getClass().getSimpleName());
@@ -233,8 +242,8 @@ public class TeachersController {
     private void limpiarFormulario() {
         idDocenteField.clear();
         nombreDocenteField.clear();
-        teoriaCheckBox.setSelected(false);
-        planosCheckBox.setSelected(false);
+        if (teoriaCheckBox != null) teoriaCheckBox.setSelected(false);
+        if (planosCheckBox != null) planosCheckBox.setSelected(false);
         if (!especialidadComboBox.getItems().isEmpty()) {
             especialidadComboBox.getSelectionModel().selectFirst();
         }
@@ -243,7 +252,6 @@ public class TeachersController {
         }
     }
 
-    // Filtra docentes por ID, nombre, especialidad o estrategia
     @FXML
     private void handleSearch() {
         String query = searchField.getText() != null ? searchField.getText().trim().toLowerCase() : "";

@@ -13,7 +13,15 @@ import javafx.util.StringConverter;
 import universidad.model.Alumno;
 import universidad.model.Curso;
 import universidad.model.Matricula;
+import universidad.model.repository.AlumnoRepository;
+import universidad.model.repository.CursoRepository;
+import universidad.model.repository.IAlumnoRepository;
+import universidad.model.repository.ICursoRepository;
+import universidad.model.repository.IMatriculaRepository;
+import universidad.model.repository.MatriculaRepository;
 import universidad.ui.DataStore;
+
+import java.sql.SQLException;
 
 public class EnrollmentController {
 
@@ -34,8 +42,13 @@ public class EnrollmentController {
     private final ObservableList<Curso> cursosList = DataStore.getInstancia().getCursos();
     private final ObservableList<Matricula> matriculasList = DataStore.getInstancia().getMatriculas();
 
+    private final IAlumnoRepository alumnoRepository = new AlumnoRepository();
+    private final ICursoRepository cursoRepository = new CursoRepository();
+    private final IMatriculaRepository matriculaRepository = new MatriculaRepository();
+
     @FXML
     public void initialize() {
+        cargarDatosDesdeBD();
         configurarComboAlumnos();
         configurarComboCursos();
         ocultarMensaje();
@@ -58,6 +71,21 @@ public class EnrollmentController {
         ));
 
         enrollmentTable.setItems(matriculasList);
+    }
+
+    // Sincroniza alumnos, cursos y matrículas desde PostgreSQL
+    private void cargarDatosDesdeBD() {
+        try {
+            if (alumnosList.isEmpty()) {
+                alumnosList.setAll(alumnoRepository.listarTodos());
+            }
+            if (cursosList.isEmpty()) {
+                cursosList.setAll(cursoRepository.listarTodos());
+            }
+            matriculasList.setAll(matriculaRepository.listarTodas(cursosList));
+        } catch (SQLException e) {
+            mostrarMensaje("Error al cargar datos desde BD: " + e.getMessage());
+        }
     }
 
     private void configurarComboAlumnos() {
@@ -114,6 +142,7 @@ public class EnrollmentController {
         });
     }
 
+    // Filtra los cursos disponibles según la especialidad del alumno seleccionado
     @FXML
     private void handleAlumnoSelected() {
         ocultarMensaje();
@@ -146,6 +175,7 @@ public class EnrollmentController {
         statusLabel.setManaged(false);
     }
 
+    // Valida, persiste la matrícula en PostgreSQL y actualiza la tabla
     @FXML
     private void handleSaveEnrollment() {
         try {
@@ -163,13 +193,15 @@ public class EnrollmentController {
                 return;
             }
 
+            matriculaRepository.registrar(nueva);
             matriculasList.add(nueva);
             cursoComboBox.getSelectionModel().clearSelection();
             enrollmentTable.refresh();
             mostrarMensaje("Matrícula registrada: " + alumno.getNombre() + " en " + curso.getNombreCurso() + ".");
+        } catch (SQLException e) {
+            mostrarMensaje("Error de BD al matricular: " + e.getMessage());
         } catch (Exception e) {
-            e.printStackTrace();
-            mostrarMensaje("Error al matricular: " + e.getClass().getSimpleName() + " - " + e.getMessage());
+            mostrarMensaje("Error al matricular: " + e.getMessage());
         }
     }
 }

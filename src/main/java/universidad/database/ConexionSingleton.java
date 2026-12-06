@@ -1,4 +1,3 @@
-
 package universidad.database;
 
 import java.sql.Connection;
@@ -10,10 +9,7 @@ public class ConexionSingleton {
     private static final ConexionSingleton instancia = new ConexionSingleton();
 
     private static final String URL =
-            "jdbc:sqlserver://DESKTOP-JQI9UCH:1433;"
-                    + "databaseName=SistemaAcademico;"
-                    + "encrypt=true;"
-                    + "trustServerCertificate=true;";
+            "jdbc:postgresql://localhost:5432/sistema_academico";
 
     private ConexionSingleton() {
     }
@@ -23,13 +19,12 @@ public class ConexionSingleton {
     }
 
     public Connection getConnection() throws SQLException {
+        String usuario = CredencialesDB.USUARIO;
+        String password = CredencialesDB.PASSWORD;
 
-        String usuario = System.getenv("DB_USER");
-        String password = System.getenv("DB_PASSWORD");
-
-        if (usuario == null || password == null) {
+        if (usuario == null || usuario.isBlank() || password == null || password.isBlank()) {
             throw new IllegalStateException(
-                    "Configura las variables DB_USER y DB_PASSWORD."
+                    "Configura USUARIO y PASSWORD en CredencialesDB."
             );
         }
 

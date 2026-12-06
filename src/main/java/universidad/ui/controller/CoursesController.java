@@ -8,15 +8,15 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.TilePane;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
-import universidad.model.Area;
-import universidad.model.Builder.CursoBuilderConcreto;
-import universidad.model.Builder.CursoDirector;
 import universidad.model.Curso;
+import universidad.model.repository.CursoRepository;
+import universidad.model.repository.ICursoRepository;
 import universidad.ui.DataStore;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,10 +28,11 @@ public class CoursesController {
     @FXML private TilePane cardsPane;
 
     private final ObservableList<Curso> cursosList = DataStore.getInstancia().getCursos();
+    private final ICursoRepository cursoRepository = new CursoRepository();
 
     @FXML
     public void initialize() {
-        cargarCursosIniciales();
+        cargarCursosDesdeBD();
         renderCards(cursosList);
 
         if (searchField != null) {
@@ -39,25 +40,12 @@ public class CoursesController {
         }
     }
 
-    // Carga cursos base solo la primera vez; futuro: consultar desde BD
-    private void cargarCursosIniciales() {
-        if (!cursosList.isEmpty()) {
-            return;
+    private void cargarCursosDesdeBD() {
+        try {
+            cursosList.setAll(cursoRepository.listarTodos());
+        } catch (SQLException e) {
+            System.err.println("Error al cargar cursos desde BD: " + e.getMessage());
         }
-        CursoDirector director = new CursoDirector();
-
-        cursosList.add(crearCursoBase(director, 101, "Programación I", Area.Sistemas));
-        cursosList.add(crearCursoBase(director, 102, "Estructuras de Datos", Area.Sistemas));
-        cursosList.add(crearCursoBase(director, 201, "Resistencia de Materiales", Area.Civil));
-        cursosList.add(crearCursoBase(director, 301, "Anatomía", Area.Medicina));
-    }
-
-    private Curso crearCursoBase(CursoDirector director, int id, String nombre, Area area) {
-        CursoBuilderConcreto builder = new CursoBuilderConcreto();
-        director.construirCurso(builder, nombre, area);
-        Curso curso = builder.getResultado();
-        curso.setIdCurso(id);
-        return curso;
     }
 
     @FXML
@@ -77,8 +65,11 @@ public class CoursesController {
                     && curso.getNombreCurso().toLowerCase().contains(query);
             boolean coincideArea = curso.getEspecialidad() != null
                     && curso.getEspecialidad().name().toLowerCase().contains(query);
+            boolean coincideDocente = curso.getDocente() != null
+                    && curso.getDocente().getNombre() != null
+                    && curso.getDocente().getNombre().toLowerCase().contains(query);
 
-            if (coincideId || coincideNombre || coincideArea) {
+            if (coincideId || coincideNombre || coincideArea || coincideDocente) {
                 filtrados.add(curso);
             }
         }

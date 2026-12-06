@@ -12,9 +12,8 @@
 <?import javafx.scene.layout.VBox?>
 
 <!-- Vista de docentes conectada a styles.css -->
-<VBox prefHeight="1080.0" prefWidth="1440.0" spacing="20.0" styleClass="root-view"
-      xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="universidad.ui.controller.TeachersController">
+
+<VBox prefHeight="1080.0" prefWidth="1440.0" spacing="20.0" styleClass="root-view" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="universidad.ui.controller.TeachersController">
 
    <padding>
       <Insets bottom="36.0" left="40.0" right="40.0" top="36.0" />
@@ -25,12 +24,9 @@
 
       <HBox alignment="CENTER_LEFT" spacing="12.0">
          <children>
-            <TextField fx:id="searchField" prefHeight="40.0" prefWidth="340.0"
-                       promptText="Buscar por ID, nombre o especialidad" styleClass="search-field" />
-            <Button onAction="#handleSearch" prefHeight="40.0" prefWidth="105.0"
-                    styleClass="btn-green" text="Buscar" />
-            <Button onAction="#toggleForm" prefHeight="40.0" prefWidth="155.0"
-                    styleClass="btn-red" text="+ Nuevo docente" />
+            <TextField fx:id="searchField" prefHeight="40.0" prefWidth="340.0" promptText="Buscar por ID, nombre o especialidad" styleClass="search-field" />
+            <Button onAction="#handleSearch" prefHeight="40.0" prefWidth="105.0" styleClass="btn-green" text="Buscar" />
+            <Button onAction="#toggleForm" prefHeight="40.0" prefWidth="193.0" styleClass="btn-red" text="+ Nuevo docente" />
          </children>
       </HBox>
 
@@ -43,32 +39,28 @@
                   <VBox spacing="6.0">
                      <children>
                         <Label styleClass="form-label" text="ID" />
-                        <TextField fx:id="idDocenteField" prefHeight="38.0" prefWidth="110.0"
-                                   promptText="Ej: 1" styleClass="form-input" />
+                        <TextField fx:id="idDocenteField" prefHeight="38.0" prefWidth="110.0" promptText="Ej: 1" styleClass="form-input" />
                      </children>
                   </VBox>
 
                   <VBox spacing="6.0">
                      <children>
                         <Label styleClass="form-label" text="Nombre" />
-                        <TextField fx:id="nombreDocenteField" prefHeight="38.0" prefWidth="260.0"
-                                   promptText="Ej: Juan Pérez" styleClass="form-input" />
+                        <TextField fx:id="nombreDocenteField" prefHeight="38.0" prefWidth="260.0" promptText="Ej: Juan Pérez" styleClass="form-input" />
                      </children>
                   </VBox>
 
                   <VBox spacing="6.0">
                      <children>
                         <Label styleClass="form-label" text="Especialidad" />
-                        <ComboBox fx:id="especialidadComboBox" prefHeight="38.0" prefWidth="160.0"
-                                  styleClass="form-input" />
+                        <ComboBox fx:id="especialidadComboBox" prefHeight="38.0" prefWidth="160.0" styleClass="form-input" />
                      </children>
                   </VBox>
 
                   <VBox spacing="6.0">
                      <children>
                         <Label styleClass="form-label" text="Estrategia" />
-                        <ComboBox fx:id="estrategiaComboBox" prefHeight="38.0" prefWidth="165.0"
-                                  styleClass="form-input" />
+                        <ComboBox fx:id="estrategiaComboBox" prefHeight="38.0" prefWidth="165.0" styleClass="form-input" />
                      </children>
                   </VBox>
 
@@ -84,8 +76,7 @@
                      </children>
                   </VBox>
 
-                  <Button onAction="#handleSaveTeacher" prefHeight="38.0" prefWidth="115.0"
-                          styleClass="btn-red" text="Guardar" />
+                  <Button onAction="#handleSaveTeacher" prefHeight="38.0" prefWidth="115.0" styleClass="btn-red" text="Guardar" />
                </children>
             </HBox>
 

@@ -26,12 +26,19 @@ import universidad.model.proxy.BoletaProxy;
 import universidad.model.proxy.BoletaReal;
 import universidad.model.proxy.IBoleta;
 import universidad.model.proxy.Usuario;
+import universidad.model.repository.AlumnoRepository;
+import universidad.model.repository.CursoRepository;
+import universidad.model.repository.IAlumnoRepository;
+import universidad.model.repository.ICursoRepository;
+import universidad.model.repository.IMatriculaRepository;
+import universidad.model.repository.MatriculaRepository;
 import universidad.ui.DataStore;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.sql.SQLException;
 
 public class GradesController {
 
@@ -58,13 +65,16 @@ public class GradesController {
     @FXML private TableColumn<Matricula, String> colPromedio;
     @FXML private TableColumn<Matricula, Void> colBoleta;
 
-    // Lista compartida de matrículas y gestor Strategy para calcular promedios
     private final ObservableList<Matricula> matriculasList = DataStore.getInstancia().getMatriculas();
     private final GestionCurso gestionCurso = new GestionCurso(new PromedioEstandarEstrategia());
 
-    // Configura combos, columnas de notas/promedio y botón de boleta por fila
+    private final IAlumnoRepository alumnoRepository = new AlumnoRepository();
+    private final ICursoRepository cursoRepository = new CursoRepository();
+    private final IMatriculaRepository matriculaRepository = new MatriculaRepository();
+
     @FXML
     public void initialize() {
+        cargarDatosSiFaltan();
         configurarComboMatriculas();
 
         estrategiaComboBox.setItems(FXCollections.observableArrayList(
@@ -100,7 +110,24 @@ public class GradesController {
         }
     }
 
-    // Crea el botón "Ver boleta" en cada fila y dispara la exportación a .txt
+    // Carga cursos y matrículas desde BD si aún no están en DataStore
+    private void cargarDatosSiFaltan() {
+        try {
+            DataStore store = DataStore.getInstancia();
+            if (store.getAlumnos().isEmpty()) {
+                store.getAlumnos().setAll(alumnoRepository.listarTodos());
+            }
+            if (store.getCursos().isEmpty()) {
+                store.getCursos().setAll(cursoRepository.listarTodos());
+            }
+            if (matriculasList.isEmpty()) {
+                matriculasList.setAll(matriculaRepository.listarTodas(store.getCursos()));
+            }
+        } catch (SQLException e) {
+            mostrarMensaje("Error al cargar notas desde BD: " + e.getMessage());
+        }
+    }
+
     private void configurarColumnaBoleta() {
         colBoleta.setCellFactory(col -> new TableCell<>() {
             private final Button btnVerBoleta = new Button("Ver boleta");
@@ -126,7 +153,7 @@ public class GradesController {
         });
     }
 
-    // Genera la boleta usando BoletaProxy y la guarda en un archivo .txt
+    // Genera y exporta la boleta en TXT usando BoletaProxy
     private void guardarBoletaTxt(Matricula matricula) {
         matriculaComboBox.getSelectionModel().select(matricula);
         cargarNotasEnCampos(matricula);
@@ -168,7 +195,6 @@ public class GradesController {
         }
     }
 
-    // Formatea cada matrícula como "Alumno - Curso" en el ComboBox
     private void configurarComboMatriculas() {
         matriculaComboBox.setItems(matriculasList);
         StringConverter<Matricula> converter = new StringConverter<>() {
@@ -197,7 +223,6 @@ public class GradesController {
         });
     }
 
-    // Sincroniza la selección del ComboBox con los campos de notas y la tabla
     @FXML
     private void handleMatriculaSelected() {
         ocultarMensaje();
@@ -208,7 +233,6 @@ public class GradesController {
         }
     }
 
-    // Carga en los campos superiores las notas de la fila seleccionada en la tabla
     @FXML
     private void handleTableRowClicked() {
         Matricula fila = gradesTable.getSelectionModel().getSelectedItem();
@@ -218,7 +242,6 @@ public class GradesController {
         }
     }
 
-    // Cambia la estrategia de promedio en GestionCurso y refresca la tabla
     @FXML
     private void handleEstrategiaChanged() {
         aplicarEstrategiaSeleccionada();
@@ -234,7 +257,6 @@ public class GradesController {
         }
     }
 
-    // Calcula el promedio evitando excepciones si falta estrategia o matrícula
     private float calcularPromedioSeguro(Matricula matricula) {
         if (matricula == null) return 0f;
         try {
@@ -244,7 +266,6 @@ public class GradesController {
         }
     }
 
-    // Rellena o limpia los TextField de notas según la matrícula activa
     private void cargarNotasEnCampos(Matricula m) {
         if (m == null) {
             nota1Field.clear();
@@ -259,7 +280,7 @@ public class GradesController {
         paField.setText(String.valueOf(m.getPA()));
     }
 
-    // Valida las notas (0-20), las guarda en Matricula y actualiza el promedio
+    // Valida las notas (0-20), las guarda en el modelo y las persiste en PostgreSQL
     @FXML
     private void handleSaveGrades() {
         Matricula matricula = matriculaComboBox.getValue();
@@ -278,19 +299,19 @@ public class GradesController {
             return;
         }
 
-        if (matricula.getCurso() != null && !matricula.getCurso().getMatriculas().contains(matricula)) {
-            matricula.getCurso().getMatriculas().add(matricula);
-        }
-
         matricula.setNotas(n1, n2, n3, pa);
-        aplicarEstrategiaSeleccionada();
-        float promedio = calcularPromedioSeguro(matricula);
 
-        gradesTable.refresh();
-        mostrarMensaje(String.format("Notas guardadas. Promedio calculado: %.2f", promedio));
+        try {
+            matriculaRepository.actualizarNotas(matricula);
+            aplicarEstrategiaSeleccionada();
+            float promedio = calcularPromedioSeguro(matricula);
+            gradesTable.refresh();
+            mostrarMensaje(String.format("Notas guardadas en BD. Promedio: %.2f", promedio));
+        } catch (SQLException e) {
+            mostrarMensaje("Error al guardar notas en BD: " + e.getMessage());
+        }
     }
 
-    // Convierte texto a Float y valida que esté en el rango 0 a 20
     private Float parseNota(String texto) {
         if (texto == null || texto.trim().isEmpty()) {
             return null;
