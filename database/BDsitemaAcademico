@@ -1,3 +1,5 @@
+CREATE DATABASE sistema_academico;
+
 -- 1. Áreas académicas
 CREATE TABLE area (
     id_area SMALLINT PRIMARY KEY,
