@@ -27,16 +27,24 @@ public class EnrollmentController {
 
     private static final int MAX_CUPOS = 30;
 
-    @FXML private Label statusLabel;
+    @FXML
+    private Label statusLabel;
 
-    @FXML private ComboBox<Alumno> alumnoComboBox;
-    @FXML private ComboBox<Curso> cursoComboBox;
+    @FXML
+    private ComboBox<Alumno> alumnoComboBox;
+    @FXML
+    private ComboBox<Curso> cursoComboBox;
 
-    @FXML private TableView<Matricula> enrollmentTable;
-    @FXML private TableColumn<Matricula, String> colIdAlumno;
-    @FXML private TableColumn<Matricula, String> colAlumno;
-    @FXML private TableColumn<Matricula, String> colCurso;
-    @FXML private TableColumn<Matricula, String> colArea;
+    @FXML
+    private TableView<Matricula> enrollmentTable;
+    @FXML
+    private TableColumn<Matricula, String> colIdAlumno;
+    @FXML
+    private TableColumn<Matricula, String> colAlumno;
+    @FXML
+    private TableColumn<Matricula, String> colCurso;
+    @FXML
+    private TableColumn<Matricula, String> colArea;
 
     private final ObservableList<Alumno> alumnosList = DataStore.getInstancia().getAlumnos();
     private final ObservableList<Curso> cursosList = DataStore.getInstancia().getCursos();
@@ -73,7 +81,6 @@ public class EnrollmentController {
         enrollmentTable.setItems(matriculasList);
     }
 
-    // Sincroniza alumnos, cursos y matrículas desde PostgreSQL
     private void cargarDatosDesdeBD() {
         try {
             if (alumnosList.isEmpty()) {
@@ -142,7 +149,6 @@ public class EnrollmentController {
         });
     }
 
-    // Filtra los cursos disponibles según la especialidad del alumno seleccionado
     @FXML
     private void handleAlumnoSelected() {
         ocultarMensaje();
@@ -175,7 +181,6 @@ public class EnrollmentController {
         statusLabel.setManaged(false);
     }
 
-    // Valida, persiste la matrícula en PostgreSQL y actualiza la tabla
     @FXML
     private void handleSaveEnrollment() {
         try {

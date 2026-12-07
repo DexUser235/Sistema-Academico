@@ -110,7 +110,6 @@ public class GradesController {
         }
     }
 
-    // Carga cursos y matrículas desde BD si aún no están en DataStore
     private void cargarDatosSiFaltan() {
         try {
             DataStore store = DataStore.getInstancia();
@@ -153,7 +152,6 @@ public class GradesController {
         });
     }
 
-    // Genera y exporta la boleta en TXT usando BoletaProxy
     private void guardarBoletaTxt(Matricula matricula) {
         matriculaComboBox.getSelectionModel().select(matricula);
         cargarNotasEnCampos(matricula);
@@ -280,7 +278,6 @@ public class GradesController {
         paField.setText(String.valueOf(m.getPA()));
     }
 
-    // Valida las notas (0-20), las guarda en el modelo y las persiste en PostgreSQL
     @FXML
     private void handleSaveGrades() {
         Matricula matricula = matriculaComboBox.getValue();

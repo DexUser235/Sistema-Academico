@@ -122,7 +122,6 @@ public class CoursesController {
 
         VBox cuposBox = new VBox(6);
 
-// Contenedor tipo <meter> con recorte redondeado uniforme
         StackPane meterTrack = new StackPane();
         meterTrack.setAlignment(Pos.CENTER_LEFT);
         meterTrack.setMaxWidth(Double.MAX_VALUE);
@@ -145,11 +144,9 @@ public class CoursesController {
             meterFill.getStyleClass().add("critical");
         }
 
-// Vincula el ancho del relleno al porcentaje exacto del contenedor
         meterFill.prefWidthProperty().bind(meterTrack.widthProperty().multiply(progreso));
         meterFill.maxWidthProperty().bind(meterTrack.widthProperty().multiply(progreso));
 
-// Clip redondeado idéntico para todas las tarjetas (sin deformación en valores bajos)
         javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle();
         clip.widthProperty().bind(meterTrack.widthProperty());
         clip.heightProperty().bind(meterTrack.heightProperty());

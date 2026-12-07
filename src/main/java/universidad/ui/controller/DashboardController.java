@@ -24,7 +24,6 @@ public class DashboardController {
     @FXML private Button enrollmentButton;
     @FXML private Button gradesButton;
 
-    // Guarda la vista inicial para volver sin duplicar el menú
     private List<Node> homeViews;
 
     @FXML

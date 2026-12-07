@@ -23,12 +23,10 @@ import java.util.Optional;
 public class App {
     public static void main(String[] args) throws SQLException {
 
-        // 1. Verificar Singleton
         ConexionSingleton conexion1 = ConexionSingleton.getInstancia();
         ConexionSingleton conexion2 = ConexionSingleton.getInstancia();
         System.out.println("Misma instancia Singleton: " + (conexion1 == conexion2));
 
-        // 2. Listar alumnos desde PostgreSQL
         AlumnoRepository repository = new AlumnoRepository();
 
         System.out.println("\n===== LISTADO DE ALUMNOS EN BD =====");
@@ -51,7 +49,6 @@ public class App {
             System.out.println("Error al consultar alumnos: " + e.getMessage());
         }
 
-        // 3. Buscar por ID
         System.out.println("\n===== BUSCAR ALU001 =====");
         Optional<Alumno> resultado = repository.buscarPorId("ALU001");
         if (resultado.isPresent()) {
@@ -67,7 +64,6 @@ public class App {
             System.out.println("Alumno no encontrado.");
         }
 
-        // 4. Prueba CRUD temporal con ALU999
         String idPrueba = "ALU999";
         Alumno nuevoAlumno = new Alumno(idPrueba, "Alumno Prueba", Area.Sistemas, (byte) 4);
         try {
@@ -84,7 +80,6 @@ public class App {
             System.out.println("Error en prueba CRUD: " + e.getMessage());
         }
 
-        // 5. Prueba del patrón Proxy
         System.out.println("\n===== PRUEBA DEL PATRÓN PROXY =====");
         Alumno alumno1 = new Alumno("ALU001", "Juan Gómez", Area.Sistemas, (byte) 1);
         EstrategiaDictado estrategia = new EstrategiaSistemas();
