@@ -6,6 +6,7 @@ import universidad.model.Strategy.Decorator.ConTeoriaDecartor;
 import universidad.model.Strategy.Prom.EstrategiaPromedio;
 import universidad.model.Strategy.Prom.GestionCurso;
 import universidad.model.Strategy.Prom.PromedioPractico;
+import universidad.model.Strategy.dictadoClases.EstrategiaDictado;
 import universidad.model.Strategy.dictadoClases.EstrategiaMedicina;
 import universidad.model.TemplateMethod.BoletaFormatter;
 import universidad.model.TemplateMethod.BoletaNotasReporte;
@@ -23,7 +24,7 @@ public class ReporteAcademicoTemplateTest {
         CursoDirector d = new CursoDirector();
         d.construirCurso(c, "Biologia", Area.Medicina);
         Curso c1 = c.getResultado();
-        EstrategiaMedicina b = new EstrategiaMedicina();
+        EstrategiaDictado b = new EstrategiaMedicina();
         ConTeoriaDecartor ct = new ConTeoriaDecartor(b);
         Docente d1 = new Docente(ct, Area.Medicina, "Pepito");
         c1.asignarDocente(d1);

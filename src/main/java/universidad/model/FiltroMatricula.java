@@ -23,8 +23,7 @@ public class FiltroMatricula {
         }
 
         for (Matricula m : matriculas) {
-            if (m != null && m.getAlumno() != null
-                    && m.getAlumno().getEspecialidad() == area) {
+            if (m != null && m.getAlumno() != null && m.getAlumno().getEspecialidad() == area) {
                 filtradas.add(m);
             }
         }

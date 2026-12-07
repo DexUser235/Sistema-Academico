@@ -3,7 +3,6 @@ package universidad.ui;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -17,7 +16,6 @@ public class MainFX extends Application {
                 MainFX.class.getResource("/ui/dashboard.fxml"));
 
         Scene scene = new Scene(loader.load());
-
 
         URL cssUrl = MainFX.class.getResource("/ui/styles.css");
         if (cssUrl != null) {
