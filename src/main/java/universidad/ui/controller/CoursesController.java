@@ -7,10 +7,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.TilePane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import universidad.model.Curso;
 import universidad.model.repository.CursoRepository;
 import universidad.model.repository.ICursoRepository;
@@ -124,14 +121,48 @@ public class CoursesController {
         double progreso = Math.min(1.0, (double) matriculados / MAX_MATRICULAS);
 
         VBox cuposBox = new VBox(6);
-        ProgressBar progressBar = new ProgressBar(progreso);
-        progressBar.setMaxWidth(Double.MAX_VALUE);
-        progressBar.setPrefHeight(7);
-        progressBar.getStyleClass().add("cupos-progress");
+
+// Contenedor tipo <meter> con recorte redondeado uniforme
+        StackPane meterTrack = new StackPane();
+        meterTrack.setAlignment(Pos.CENTER_LEFT);
+        meterTrack.setMaxWidth(Double.MAX_VALUE);
+        meterTrack.setMinHeight(14);
+        meterTrack.setPrefHeight(14);
+        meterTrack.setMaxHeight(14);
+        meterTrack.getStyleClass().add("meter-track");
+
+        Region meterFill = new Region();
+        meterFill.setMinHeight(14);
+        meterFill.setPrefHeight(14);
+        meterFill.setMaxHeight(14);
+        meterFill.getStyleClass().add("meter-fill");
+
+        if (progreso < 0.70) {
+            meterFill.getStyleClass().add("optimum");
+        } else if (progreso < 0.90) {
+            meterFill.getStyleClass().add("suboptimum");
+        } else {
+            meterFill.getStyleClass().add("critical");
+        }
+
+// Vincula el ancho del relleno al porcentaje exacto del contenedor
+        meterFill.prefWidthProperty().bind(meterTrack.widthProperty().multiply(progreso));
+        meterFill.maxWidthProperty().bind(meterTrack.widthProperty().multiply(progreso));
+
+// Clip redondeado idéntico para todas las tarjetas (sin deformación en valores bajos)
+        javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle();
+        clip.widthProperty().bind(meterTrack.widthProperty());
+        clip.heightProperty().bind(meterTrack.heightProperty());
+        clip.setArcWidth(14);
+        clip.setArcHeight(14);
+        meterTrack.setClip(clip);
+
+        meterTrack.getChildren().add(meterFill);
 
         Label cuposLabel = new Label(matriculados + " / " + MAX_MATRICULAS + " matriculados");
         cuposLabel.getStyleClass().add("cupos-label");
-        cuposBox.getChildren().addAll(progressBar, cuposLabel);
+        cuposBox.getChildren().addAll(meterTrack, cuposLabel);
+
 
         body.getChildren().addAll(titleLabel, areaBadge, docenteRow, cuposBox);
         card.getChildren().addAll(topAccent, body);

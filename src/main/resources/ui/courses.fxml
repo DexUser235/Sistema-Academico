@@ -9,9 +9,8 @@
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 
-
-<VBox prefHeight="1080.0" prefWidth="1440.0" spacing="20.0" styleClass="root-view"
-      xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1"
+<VBox alignment="TOP_CENTER" prefHeight="1080.0" prefWidth="1440.0" spacing="20.0" styleClass="root-view"
+      xmlns="http://javafx.com" xmlns:fx="http://javafx.com"
       fx:controller="universidad.ui.controller.CoursesController">
 
     <padding>
@@ -19,23 +18,31 @@
     </padding>
 
     <children>
-        <Label text="Cursos" styleClass="page-title" />
-
-
-        <HBox spacing="12.0" alignment="CENTER_LEFT">
+        <!-- Contenedor con el mismo ancho exacto de las 4 tarjetas (1252px) -->
+        <VBox alignment="TOP_LEFT" maxWidth="1252.0" prefWidth="1252.0" spacing="20.0" VBox.vgrow="ALWAYS">
             <children>
-                <TextField fx:id="searchField" prefHeight="40.0" prefWidth="340.0"
-                           promptText="Buscar por ID, nombre o área" styleClass="search-field" />
-                <Button text="Buscar" onAction="#handleSearch" prefHeight="40.0" prefWidth="105.0"
-                        styleClass="btn-green" />
+                <Label text="Cursos" styleClass="page-title" />
+
+                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                    <children>
+                        <TextField fx:id="searchField" prefHeight="40.0" prefWidth="340.0"
+                                   promptText="Buscar por ID, nombre o área" styleClass="search-field" />
+                        <Button text="Buscar" onAction="#handleSearch" prefHeight="40.0" prefWidth="105.0"
+                                styleClass="btn-green" />
+                    </children>
+                </HBox>
+
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="courses-scroll">
+                    <content>
+                        <TilePane fx:id="cardsPane"
+                                  hgap="24.0"
+                                  vgap="24.0"
+                                  alignment="TOP_LEFT"
+                                  tileAlignment="TOP_LEFT"
+                                  styleClass="courses-tile" />
+                    </content>
+                </ScrollPane>
             </children>
-        </HBox>
-
-
-        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="courses-scroll">
-            <content>
-                <TilePane fx:id="cardsPane" hgap="20.0" vgap="20.0" prefColumns="4" styleClass="courses-tile" />
-            </content>
-        </ScrollPane>
+        </VBox>
     </children>
 </VBox>
